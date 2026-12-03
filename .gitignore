@@ -1,0 +1,65 @@
+# Virtual environments
+.venv/
+.venv_tf/
+venv/
+ENV/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python caches & logs
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local SQLite databases & runtime user data
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Development scratch scripts
+scratch/
+
+# Datasets (exclude raw XPT & training CSVs, keep ONLY frozen runtime preprocessor)
+datasets/*
+!datasets/BRFSS/
+datasets/BRFSS/*
+!datasets/BRFSS/processed/
+datasets/BRFSS/processed/*
+!datasets/BRFSS/processed/brfss_preprocessor.joblib
+*.XPT
+*.xpt
+
+# Training-only model artifacts (keep runtime model/BRFSS_DL/*)
+model/BRFSS/
+model/NHIS/
+model/*.pkl
+model/*.joblib
+model/*.h5
+model/*.keras
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# BRFSS training and evaluation artifacts
+model/BRFSS_DL/mlp_class_weighted_best.keras
+model/BRFSS_DL/mlp_unweighted_best.keras
+model/BRFSS_DL/model_architecture_summary.txt
+model/BRFSS_DL/training_history.json
+model/BRFSS_DL/validation_metrics.csv
+model/BRFSS_DL/plots/
+model/BRFSS_DL/test_evaluation/
+model/BRFSS_DL/classification_report.txt
+model/BRFSS_DL/test_metrics.csv
+model/BRFSS_DL/test_metrics.json
+model/BRFSS_DL/validation_vs_test_comparison.csv

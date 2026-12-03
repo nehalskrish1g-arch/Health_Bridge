@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% set active_page = 'guidance' %}
+
+{% block title_i18n %}data-i18n-title="guidance.page_title"{% endblock %}
+{% block title %}Colorectal Screening-Awareness Guide | Multi-Cancer Health Awareness System{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <span class="page-kicker" data-i18n="guidance.kicker">Preview Feature — Independent of Research Models</span>
+  <h1 data-i18n="guidance.h1">Colorectal Cancer Screening-Awareness Guide</h1>
+  <p class="lead" data-i18n="guidance.lead">
+    Structured questionnaire interface for general colorectal cancer screening awareness.
+    This guide is completely independent of the NHIS and BRFSS machine learning models.
+  </p>
+</section>
+
+<div class="notice-banner notice-info" role="note">
+  <strong data-i18n="guidance.proto_title">Preview Notice — Screening Rules Not Yet Available</strong>
+  <p style="margin: 0;" data-i18n="guidance.proto_body">
+    This questionnaire is currently an early preview while clinical screening-guideline rules are still being
+    developed. When you submit your entries, the system checks that your selections are valid and discards them
+    immediately without saving them. However, it cannot evaluate your screening schedule or generate a personalized
+    medical recommendation yet. Please consult a qualified healthcare professional for individualized advice.
+  </p>
+</div>
+
+<div class="notice-banner notice-warning" role="note">
+  <strong data-i18n="guidance.highrisk_title">Important: High-Risk &amp; Symptomatic Situations Require Clinician-Directed Guidance</strong>
+  <p style="margin: 0;" data-i18n="guidance.highrisk_body">
+    Standard average-risk screening concepts do not apply if you have a personal history of colorectal cancer or
+    polyps, inflammatory bowel disease, a relevant family history of colorectal cancer, or current symptoms
+    (such as rectal bleeding, unexplained weight loss, or persistent bowel habit changes). Always consult a qualified
+    healthcare professional for individualized evaluation.
+  </p>
+</div>
+
+<section class="form-panel" aria-labelledby="questionnaire-heading">
+  <h2 id="questionnaire-heading" style="margin-top: 0;" data-i18n="guidance.form_heading">Screening-History &amp; Context Questionnaire</h2>
+
+  <div id="screening-prototype-form" role="group" aria-labelledby="questionnaire-heading">
+    <fieldset>
+      <legend data-i18n="guidance.legend_1">1. General Screening History</legend>
+
+      <div class="form-group">
+        <label for="age-range" data-i18n="guidance.age_label">Age Group Context</label>
+        <select id="age-range" name="age_range" class="form-control" autocomplete="off">
+          <option value="" data-i18n="guidance.age_opt_default">-- Select an option --</option>
+          <option value="under_45" data-i18n="guidance.age_opt_under45">Under 45 years</option>
+          <option value="45_75" data-i18n="guidance.age_opt_45_75">45 to 75 years</option>
+          <option value="over_75" data-i18n="guidance.age_opt_over75">Over 75 years</option>
+          <option value="prefer_not" data-i18n="guidance.age_opt_prefer_not">Prefer not to answer</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <span data-i18n="guidance.prior_q">Have you ever undergone a colorectal cancer screening test?</span>
+        <div class="radio-group">
+          <label class="option-label">
+            <input type="radio" name="prior_screening" value="yes" autocomplete="off" />
+            <span data-i18n="guidance.prior_yes">Yes</span>
+          </label>
+          <label class="option-label">
+            <input type="radio" name="prior_screening" value="no" autocomplete="off" />
+            <span data-i18n="guidance.prior_no">No</span>
+          </label>
+          <label class="option-label">
+            <input type="radio" name="prior_screening" value="unsure" autocomplete="off" />
+            <span data-i18n="guidance.prior_unsure">Unsure</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="test-type" data-i18n="guidance.test_type_label">If yes, which type of screening test was most recent?</label>
+        <select id="test-type" name="test_type" class="form-control" autocomplete="off">
+          <option value="" data-i18n="guidance.test_opt_default">-- Select test type (if applicable) --</option>
+          <option value="stool_fit_gfobt" data-i18n="guidance.test_opt_stool">Stool-based test (e.g., FIT or gFOBT)</option>
+          <option value="stool_dna" data-i18n="guidance.test_opt_sdna">Stool DNA test</option>
+          <option value="colonoscopy" data-i18n="guidance.test_opt_colonoscopy">Colonoscopy</option>
+          <option value="sigmoidoscopy" data-i18n="guidance.test_opt_sigmoid">Flexible sigmoidoscopy</option>
+          <option value="ct_colonography" data-i18n="guidance.test_opt_ct">CT colonography (virtual colonoscopy)</option>
+          <option value="unsure" data-i18n="guidance.test_opt_unsure">Unsure / Not applicable</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="last-test-year" data-i18n="guidance.year_label">Approximate year of your most recent screening test (if applicable)</label>
+        <input
+          type="number"
+          id="last-test-year"
+          name="last_test_year"
+          class="form-control"
+          min="1980"
+          max="2026"
+          placeholder="e.g., 2023"
+          data-i18n-placeholder="guidance.year_placeholder"
+          autocomplete="off"
+        />
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend data-i18n="guidance.legend_2">2. Clinician-Directed Risk &amp; Symptom Context</legend>
+      <p style="margin-top: 0; color: var(--color-text-muted); font-size: 0.92rem;" data-i18n="guidance.legend_2_desc">
+        Select any conditions that apply. These situations require clinician-directed medical guidance rather than
+        general average-risk awareness information.
+      </p>
+
+      <div class="checkbox-group">
+        <label class="option-label">
+          <input type="checkbox" name="risk_context" value="prior_crc" autocomplete="off" />
+          <span data-i18n="guidance.risk_crc">Personal history of colorectal cancer</span>
+        </label>
+        <label class="option-label">
+          <input type="checkbox" name="risk_context" value="prior_polyps" autocomplete="off" />
+          <span data-i18n="guidance.risk_polyps">Personal history of colorectal polyps</span>
+        </label>
+        <label class="option-label">
+          <input type="checkbox" name="risk_context" value="ibd" autocomplete="off" />
+          <span data-i18n="guidance.risk_ibd">Inflammatory bowel disease (e.g., ulcerative colitis or Crohn's disease)</span>
+        </label>
+        <label class="option-label">
+          <input type="checkbox" name="risk_context" value="family_history" autocomplete="off" />
+          <span data-i18n="guidance.risk_family">Relevant family history of colorectal cancer or advanced polyps</span>
+        </label>
+        <label class="option-label">
+          <input type="checkbox" name="risk_context" value="symptoms" autocomplete="off" />
+          <span data-i18n="guidance.risk_symptoms">Current symptoms (e.g., rectal bleeding, unexplained weight loss, or persistent bowel changes)</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <button type="button" id="prototype-preview-btn" class="btn btn-primary" data-i18n="guidance.preview_btn">Check Entries (Preview)</button>
+  </div>
+
+  <div
+    id="prototype-submit-notice"
+    class="notice-banner notice-warning prototype-feedback"
+    role="status"
+    tabindex="-1"
+  >
+    <strong data-i18n="guidance.submit_notice_title">Preview Response — No Medical Assessment Performed</strong>
+    <p style="margin: 0;" data-i18n="guidance.submit_notice_body">
+      Your entries were checked temporarily and were not saved or used for a medical assessment. Clinical
+      screening-guideline rules are not yet available in this preview. Please consult a qualified healthcare
+      professional for personal colorectal screening guidance.
+    </p>
+  </div>
+</section>
+{% endblock %}

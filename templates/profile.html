@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% set active_page = 'profile' %}
+{% from "_icons.html" import hb_icon %}
+
+{% block title_i18n %}data-i18n-title="auth.profile_page_title"{% endblock %}
+{% block title %}My Profile | HealthBridge{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <span class="page-kicker" data-i18n="auth.profile_kicker">Account Settings</span>
+  <h1 data-i18n="auth.profile_heading">My Profile</h1>
+  <p class="lead" data-i18n="auth.profile_subtitle">
+    Your HealthBridge account stores only basic account details—never health inputs, symptoms, or research scores.
+  </p>
+</section>
+
+<div class="card hb-profile-card">
+  <div class="hb-card-top">
+    <span class="hb-card-icon">{{ hb_icon('user-circle', 20) }}</span>
+    <span class="card-badge">{{ current_user.role }}</span>
+  </div>
+
+  <dl class="hb-profile-details">
+    <div class="hb-profile-row">
+      <dt data-i18n="auth.display_name_label">Display Name</dt>
+      <dd>{{ current_user.display_name }}</dd>
+    </div>
+    <div class="hb-profile-row">
+      <dt data-i18n="auth.email_label">Email Address</dt>
+      <dd>{{ current_user.email }}</dd>
+    </div>
+    <div class="hb-profile-row">
+      <dt data-i18n="auth.profile_role_label">Account Role</dt>
+      <dd>{{ current_user.role }}</dd>
+    </div>
+  </dl>
+
+  <div class="hb-profile-actions">
+    <a href="/appearance" class="btn btn-secondary">
+      {{ hb_icon('sliders', 16) }}
+      <span data-i18n="hb_nav.appearance_settings">Appearance Settings</span>
+    </a>
+    {% if current_user.role == 'admin' %}
+    <a href="/admin" class="btn btn-secondary">
+      {{ hb_icon('shield-check', 16) }}
+      <span data-i18n="hb_nav.admin_dashboard">Admin Dashboard</span>
+    </a>
+    {% endif %}
+    <form method="post" action="/logout" style="margin: 0;">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <button type="submit" class="btn btn-primary">
+        {{ hb_icon('log-out', 16) }}
+        <span data-i18n="auth.logout_btn">Sign Out</span>
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

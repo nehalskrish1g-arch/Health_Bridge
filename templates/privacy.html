@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% set active_page = 'privacy' %}
+
+{% block title_i18n %}data-i18n-title="privacy.page_title"{% endblock %}
+{% block title %}Privacy Notice | Multi-Cancer Health Awareness System{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <span class="page-kicker" data-i18n="privacy.kicker">Data Minimization &amp; Transparency</span>
+  <h1 data-i18n="privacy.h1">Privacy Notice</h1>
+  <p class="lead" data-i18n="privacy.lead">
+    Intended privacy-by-design practices for the Multilingual Deep Learning-Based Multi-Cancer Health Awareness
+    and Colorectal Guidance System.
+  </p>
+</section>
+
+<section aria-labelledby="privacy-collection">
+  <h2 id="privacy-collection" data-i18n="privacy.s1_heading">1. Minimal Information Collection</h2>
+  <p data-i18n="privacy.s1_body">
+    This platform is designed for public health awareness and academic research presentation. We do not require user
+    accounts, names, email addresses, phone numbers, or personal identifiers. The NHIS page presents aggregate research
+    findings only, while the BRFSS Research Explorer accepts hypothetical survey-style profiles and the Screening
+    Guidance page accepts screening-history questionnaire entries.
+  </p>
+</section>
+
+<section aria-labelledby="privacy-transient">
+  <h2 id="privacy-transient" data-i18n="privacy.s2_heading">2. How Submitted Information Is Processed</h2>
+  <p data-i18n="privacy.s2_body">
+    Both the Screening Guidance questionnaire and the BRFSS Research Explorer send your selected entries from your
+    browser to the Flask backend over HTTP. For the BRFSS Research Explorer, Flask validates and transforms the six
+    survey-style inputs and forwards only the 13 numeric features over a local loopback connection to an isolated
+    TensorFlow inference service to compute an uncalibrated research score. In application code, submitted entries and
+    results are processed temporarily in server memory and discarded after the response is sent—there is no application
+    database and no disk persistence of submitted answers. Your browser stores only your selected language preference
+    in localStorage and a signed HttpOnly CSRF security nonce in a session cookie. No third-party analytics or external
+    services receive your submitted entries, though browser-side storage across live browsers remains subject to final
+    deployment verification.
+  </p>
+</section>
+
+<section aria-labelledby="privacy-logging">
+  <h2 id="privacy-logging" data-i18n="privacy.s3_heading">3. Application Logs vs. Hosting-Provider &amp; Proxy Access Logs</h2>
+  <ul>
+    <li data-i18n-html="privacy.s3_li1">
+      <strong>Application Logs:</strong> The Flask application is designed to record only minimal operational metadata
+      (such as route path, HTTP status code, and error class). Health-related questionnaire answers, guidance outputs,
+      CSRF tokens, and session cookies are strictly excluded from application logs.
+    </li>
+    <li data-i18n-html="privacy.s3_li2">
+      <strong>Hosting-Provider &amp; Reverse-Proxy Access Logs:</strong> Standard web servers, reverse proxies, and
+      cloud hosting platforms typically record client IP addresses and request headers in HTTP access logs by default
+      for security and operations. Therefore, this notice does <strong>not</strong> claim that IP addresses are never
+      retained. Actual deployment logging practices must be verified against the chosen hosting environment prior to
+      live deployment before making final operational privacy guarantees.
+    </li>
+  </ul>
+</section>
+{% endblock %}

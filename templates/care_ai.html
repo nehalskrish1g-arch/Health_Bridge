@@ -1,0 +1,392 @@
+{% extends "base.html" %}
+{% set active_page = 'careai' %}
+{% from "_icons.html" import hb_icon %}
+
+{% block title_i18n %}data-i18n-title="careai.page_title"{% endblock %}
+{% block title %}CareAI — Your Companion for Health Awareness | HealthBridge{% endblock %}
+
+{% block content %}
+<section class="careai-workspace careai-sidebar-collapsed" aria-label="CareAI Health Awareness Workspace">
+  <div id="careai-drawer-backdrop" class="careai-drawer-backdrop" hidden></div>
+
+  <aside id="careai-sidebar" class="careai-sidebar" aria-label="CareAI Conversations">
+    <div class="careai-brand-row">
+      <div class="careai-logo-wrap">
+        <span class="careai-logo-mark" aria-hidden="true">{{ hb_icon('sparkles', 20) }}</span>
+        <div class="careai-brand-text">
+          <strong class="careai-wordmark" data-i18n="careai.brand_name">CareAI</strong>
+          <span class="careai-tagline" data-i18n="careai.tagline">Your Companion for Health Awareness</span>
+        </div>
+      </div>
+      <button
+        type="button"
+        id="careai-sidebar-collapse"
+        class="careai-icon-btn"
+        aria-expanded="false"
+        aria-label="Toggle CareAI sidebar"
+        data-i18n-aria-label="careai.toggle_sidebar_aria"
+      >
+        {{ hb_icon('panel-left', 18) }}
+      </button>
+    </div>
+
+    <div class="careai-sidebar-actions">
+      <button type="button" id="careai-new-chat" class="careai-new-btn">
+        {{ hb_icon('plus', 18) }}
+        <span data-i18n="careai.new_chat">New Conversation</span>
+      </button>
+      <button type="button" id="careai-pharmacy-toggle" class="careai-pharmacy-btn">
+        {{ hb_icon('map-pin', 18) }}
+        <span data-i18n="careai.pharmacy_toggle">Pharmacy Discovery</span>
+      </button>
+    </div>
+
+    <div class="careai-history-section">
+      <div class="careai-history-header" data-i18n="careai.history_heading">Session Conversations</div>
+      <div id="careai-history-controls" class="careai-history-controls">
+        <div id="careai-auth-history-controls" hidden>
+          <button
+            type="button"
+            id="careai-save-history-btn"
+            class="careai-secondary-btn careai-mini-btn"
+            aria-pressed="false"
+            data-i18n="careai.history_save_off_btn"
+          >
+            Save history: OFF
+          </button>
+          <p id="careai-history-consent-note" class="careai-history-note" data-i18n="careai.history_consent_note">
+            Off by default. Enable only if you want CareAI chats saved to your account across refreshes (may contain sensitive health text).
+          </p>
+          <button
+            type="button"
+            id="careai-delete-all-history"
+            class="careai-secondary-btn careai-mini-btn careai-danger-btn"
+            hidden
+            data-i18n="careai.history_delete_all_btn"
+          >
+            Delete all saved
+          </button>
+        </div>
+        <p id="careai-guest-history-note" class="careai-history-note" data-i18n="careai.history_guest_note">
+          Guest mode: chats stay in memory for this visit only. Sign in and enable history saving to keep conversations across sessions.
+        </p>
+        <p id="careai-history-status" class="careai-history-status" role="status" aria-live="polite"></p>
+      </div>
+      <p id="careai-history-empty" class="careai-history-empty" data-i18n="careai.history_empty">
+        No saved conversations. Chats remain in memory for this session only.
+      </p>
+      <ul id="careai-history-list" class="careai-history-list" aria-label="Session conversation list"></ul>
+    </div>
+
+    <div class="careai-sidebar-footer">
+      <a href="/" class="careai-back-link">
+        {{ hb_icon('home', 16) }}
+        <span data-i18n="careai.back_to_hb">Back to HealthBridge</span>
+      </a>
+    </div>
+  </aside>
+
+  <div class="careai-main">
+    <div class="careai-main-header">
+      <div class="careai-main-header-left">
+        <button
+          type="button"
+          id="careai-mobile-drawer-btn"
+          class="careai-icon-btn careai-mobile-only"
+          aria-expanded="false"
+          aria-controls="careai-sidebar"
+          aria-label="Open CareAI conversations"
+          data-i18n-aria-label="careai.open_drawer_aria"
+        >
+          {{ hb_icon('menu', 18) }}
+        </button>
+        <button
+          type="button"
+          id="careai-sidebar-reopen"
+          class="careai-icon-btn careai-sidebar-reopen-btn"
+          aria-expanded="false"
+          aria-controls="careai-sidebar"
+          aria-label="Show CareAI conversations"
+          title="Show CareAI conversations"
+          data-i18n-aria-label="careai.reopen_sidebar_aria"
+          data-i18n-title="careai.reopen_sidebar_aria"
+        >
+          {{ hb_icon('panel-left', 18) }}
+        </button>
+        <div>
+          <span id="careai-ephemeral-badge" class="careai-status-chip" data-i18n="careai.ephemeral_badge">Ephemeral Session · Not Saved</span>
+        </div>
+      </div>
+      <div class="careai-safety-pill" role="note">
+        {{ hb_icon('shield-check', 16) }}
+        <span data-i18n="careai.header_safety">Educational Only · Not Medical Advice</span>
+      </div>
+    </div>
+
+    <div class="careai-safety-banner" role="note">
+      {{ hb_icon('alert-triangle', 18) }}
+      <p id="careai-safety-banner-text" style="margin: 0;" data-i18n="careai.safety_banner">
+        CareAI provides health education only — not diagnosis, prescriptions, or emergency care.
+      </p>
+      <button
+        type="button"
+        id="careai-disclaimer-speak-btn"
+        class="careai-inline-speak-btn"
+        data-icon-only="true"
+        aria-pressed="false"
+        aria-label="Read disclaimer aloud"
+        title="Read Aloud"
+        data-i18n-aria-label="careai.play_audio_aria"
+      >
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+      </button>
+    </div>
+
+    <div id="careai-pharmacy-panel" class="careai-pharmacy-panel" hidden aria-label="Pharmacy Discovery">
+      <div class="careai-pharmacy-head">
+        <div>
+          <span class="careai-status-chip" data-i18n="careai.pharmacy_kicker">Prescription Fulfillment</span>
+          <h2 class="careai-pharmacy-title" data-i18n="careai.pharmacy_title">Pharmacy Discovery</h2>
+          <p class="careai-pharmacy-desc" data-i18n="careai.pharmacy_desc">
+            Search nearby physical pharmacies or open official online pharmacy portals to fulfil an existing clinician-issued prescription. CareAI does not verify live medicine stock or place orders.
+          </p>
+        </div>
+        <div class="careai-pharmacy-head-actions">
+          <button
+            type="button"
+            id="careai-pharmacy-speak-btn"
+            class="careai-secondary-btn careai-mini-btn"
+            aria-pressed="false"
+            data-i18n="careai.read_aloud_btn"
+          >
+            Read Aloud
+          </button>
+          <button type="button" id="careai-pharmacy-close" class="careai-secondary-btn">
+            {{ hb_icon('sparkles', 16) }}
+            <span data-i18n="careai.back_to_chat">Back to CareAI</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="careai-pharmacy-body">
+        <div class="careai-pharmacy-search-card">
+          <form id="careai-pharmacy-form" class="careai-pharmacy-form">
+            <label for="careai-pharmacy-query" class="sr-only" data-i18n="careai.pharmacy_input_label">Area, city, or PIN code</label>
+            <input
+              id="careai-pharmacy-query"
+              type="text"
+              maxlength="60"
+              placeholder="Enter area, city, or PIN code (e.g., Chennai 600001)"
+              data-i18n-placeholder="careai.pharmacy_placeholder"
+            />
+            <button type="submit" id="careai-pharmacy-search-btn" class="careai-send-btn">
+              {{ hb_icon('map-pin', 16) }}
+              <span data-i18n="careai.pharmacy_search_btn">Search</span>
+            </button>
+            <button type="button" id="careai-location-btn" class="careai-secondary-btn">
+              <span data-i18n="careai.pharmacy_near_me_btn">Find pharmacies near me</span>
+            </button>
+          </form>
+          <p class="careai-location-note" data-i18n="careai.pharmacy_location_note">
+            Location permission is requested only after you press "Find pharmacies near me" and is never saved.
+          </p>
+          <div id="careai-pharmacy-result" class="careai-pharmacy-result" aria-live="polite"></div>
+        </div>
+
+        <section id="careai-online-pharmacies" class="careai-online-pharmacies" aria-labelledby="careai-online-heading">
+          <h3 id="careai-online-heading" class="careai-online-title" data-i18n="careai.online_pharmacies_heading">
+            Official Online Pharmacies
+          </h3>
+          <p class="careai-location-note" data-i18n="careai.online_pharmacies_note">
+            External portals only. CareAI does not endorse providers, verify medicine availability, or process orders.
+          </p>
+          <div class="careai-online-grid">
+            <a href="https://janaushadhi.gov.in/" target="_blank" rel="noopener noreferrer" class="careai-external-link">
+              {{ hb_icon('external-link', 14) }}
+              <span>Jan Aushadhi</span>
+            </a>
+            <a href="https://www.apollopharmacy.in/" target="_blank" rel="noopener noreferrer" class="careai-external-link">
+              {{ hb_icon('external-link', 14) }}
+              <span>Apollo Pharmacy</span>
+            </a>
+            <a href="https://www.1mg.com/" target="_blank" rel="noopener noreferrer" class="careai-external-link">
+              {{ hb_icon('external-link', 14) }}
+              <span>Tata 1mg</span>
+            </a>
+            <a href="https://pharmeasy.in/" target="_blank" rel="noopener noreferrer" class="careai-external-link">
+              {{ hb_icon('external-link', 14) }}
+              <span>PharmEasy</span>
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <button
+        type="button"
+        id="careai-pharmacy-chat-fab"
+        class="careai-pharmacy-chat-fab"
+        aria-expanded="false"
+        aria-controls="careai-pharmacy-chat-popover"
+        aria-label="Open compact CareAI chat"
+        data-i18n-aria-label="careai.popover_open_aria"
+      >
+        {{ hb_icon('sparkles', 18) }}
+      </button>
+
+      <div id="careai-pharmacy-chat-popover" class="careai-pharmacy-popover" role="dialog" aria-label="CareAI Quick Chat" hidden>
+        <div class="careai-popover-head">
+          <strong data-i18n="careai.brand_name">CareAI</strong>
+          <button
+            type="button"
+            id="careai-pharmacy-popover-close"
+            class="careai-icon-btn"
+            aria-label="Close quick chat"
+            data-i18n-aria-label="careai.popover_close_aria"
+          >
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div id="careai-popover-messages" class="careai-popover-messages" aria-live="polite"></div>
+        <form id="careai-popover-form" class="careai-popover-form">
+          <label for="careai-popover-input" class="sr-only" data-i18n="careai.input_label">Ask a general health-awareness question</label>
+          <input
+            id="careai-popover-input"
+            type="text"
+            maxlength="400"
+            placeholder="Ask CareAI..."
+            data-i18n-placeholder="careai.popover_placeholder"
+          />
+          <button type="submit" class="careai-send-btn" aria-label="Send message" data-i18n-aria-label="careai.send_aria">
+            {{ hb_icon('send', 15) }}
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div id="careai-chat-scroll" class="careai-chat-scroll">
+      <div id="careai-welcome" class="careai-welcome">
+        <div class="careai-welcome-icon" aria-hidden="true">{{ hb_icon('sparkles', 24) }}</div>
+        <h1 class="careai-welcome-title" data-i18n="careai.welcome_title">Hello! I'm CareAI</h1>
+        <p class="careai-welcome-msg" data-i18n="careai.welcome_message">
+          Hello! I'm CareAI, your health-awareness companion. I can help explain general health topics, provide educational information about symptoms, and help you understand when professional medical advice may be important.
+        </p>
+        <div class="careai-welcome-audio-row">
+          <button
+            type="button"
+            id="careai-welcome-speak-btn"
+            class="careai-secondary-btn careai-mini-btn"
+            aria-pressed="false"
+            data-i18n="careai.read_aloud_btn"
+          >
+            Read Aloud
+          </button>
+        </div>
+
+        <p class="careai-suggested-label" data-i18n="careai.suggested_questions_heading">SUGGESTED QUESTIONS</p>
+        <div class="careai-prompts-stack" aria-label="Suggested starter prompts">
+          <div class="careai-prompt-card careai-prompt-card-composite">
+            <button type="button" class="careai-prompt-card-main" data-prompt-key="careai.prompt_1">
+              <span class="careai-prompt-icon" aria-hidden="true">{{ hb_icon('heart-pulse', 18) }}</span>
+              <span class="careai-prompt-text" data-i18n="careai.prompt_1">Explain common health problems.</span>
+            </button>
+            <button
+              type="button"
+              class="careai-translate-prompt-btn careai-prompt-speak-btn"
+              data-icon-only="true"
+              aria-pressed="false"
+              title="Read Aloud"
+              aria-label="Read suggested question aloud"
+              data-i18n-aria-label="careai.play_audio_aria"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+            </button>
+          </div>
+
+          <div class="careai-prompt-card careai-prompt-card-composite">
+            <button type="button" class="careai-prompt-card-main" data-prompt-key="careai.prompt_2" data-doctor-checklist="true">
+              <span class="careai-prompt-icon" aria-hidden="true">{{ hb_icon('stethoscope', 18) }}</span>
+              <span class="careai-prompt-text" data-i18n="careai.prompt_2">What should I discuss with my doctor?</span>
+            </button>
+            <button
+              type="button"
+              class="careai-translate-prompt-btn careai-prompt-speak-btn"
+              data-icon-only="true"
+              aria-pressed="false"
+              title="Read Aloud"
+              aria-label="Read suggested question aloud"
+              data-i18n-aria-label="careai.play_audio_aria"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+            </button>
+          </div>
+
+          <div class="careai-prompt-card careai-prompt-card-composite">
+            <button type="button" class="careai-prompt-card-main" data-prompt-key="careai.prompt_3">
+              <span class="careai-prompt-icon" aria-hidden="true">{{ hb_icon('leaf', 18) }}</span>
+              <span class="careai-prompt-text" data-i18n="careai.prompt_3">What healthy habits can improve my overall health?</span>
+            </button>
+            <button
+              type="button"
+              class="careai-translate-prompt-btn careai-prompt-speak-btn"
+              data-icon-only="true"
+              aria-pressed="false"
+              title="Read Aloud"
+              aria-label="Read suggested question aloud"
+              data-i18n-aria-label="careai.play_audio_aria"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="careai-messages" class="careai-messages" aria-live="polite" aria-label="Conversation messages"></div>
+
+      <div id="careai-loading" class="careai-state-box" hidden role="status">
+        <span data-i18n="careai.loading_msg">CareAI is checking educational guidance...</span>
+      </div>
+
+      <div id="careai-error" class="careai-state-box careai-error-box" hidden role="alert">
+        <span id="careai-error-text" data-i18n="careai.err_generic">Unable to process your message right now. Please try again.</span>
+        <button type="button" id="careai-retry-btn" class="careai-secondary-btn" data-i18n="careai.retry_btn">Retry</button>
+      </div>
+    </div>
+
+    <div id="careai-voice-status" class="careai-voice-status" role="status" aria-live="polite" hidden></div>
+
+    <form id="careai-composer-form" class="careai-composer" aria-label="Send a message to CareAI">
+      <label for="careai-input" class="sr-only" data-i18n="careai.input_label">Ask a general health-awareness question</label>
+      <textarea
+        id="careai-input"
+        rows="2"
+        maxlength="1000"
+        placeholder="Ask a general health-awareness question (Enter to send, Shift+Enter for new line)..."
+        data-i18n-placeholder="careai.input_placeholder"
+      ></textarea>
+      <button
+        type="button"
+        id="careai-mic-btn"
+        class="careai-mic-btn"
+        aria-pressed="false"
+        aria-label="Start voice input"
+        title="Voice input (uses browser speech recognition; review before sending)"
+        data-i18n-aria-label="careai.mic_start_aria"
+        data-i18n-title="careai.mic_privacy_title"
+      >
+        {{ hb_icon('mic', 18) }}
+      </button>
+      <button type="submit" id="careai-send-btn" class="careai-send-btn" aria-label="Send message" data-i18n-aria-label="careai.send_aria">
+        {{ hb_icon('send', 18) }}
+        <span data-i18n="careai.send_btn">Send</span>
+      </button>
+    </form>
+    <p id="careai-accuracy-disclaimer" class="careai-accuracy-disclaimer" data-i18n="careai.accuracy_disclaimer">
+      CareAI may sometimes misunderstand your message or interpret symptoms incorrectly. Please check the information and seek professional medical advice when needed.
+    </p>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/care_ai.js?v=20261202i"></script>
+{% endblock %}

@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% set active_page = 'home' %}
+{% from "_icons.html" import hb_icon %}
+
+{% block title_i18n %}data-i18n-title="home.page_title"{% endblock %}
+{% block title %}HealthBridge | Multi-Cancer Health Awareness &amp; Colorectal Guidance System{% endblock %}
+
+{% block content %}
+<section class="hb-hero" aria-labelledby="hero-heading">
+  <div class="hb-hero-content">
+    <span class="hb-hero-badge" data-i18n="home.kicker">Academic Public Health &amp; Research Platform</span>
+    <h1 id="hero-heading" data-i18n="home.h1">Multilingual Deep Learning-Based Multi-Cancer Health Awareness and Colorectal Guidance System</h1>
+    <p class="hb-hero-lead" data-i18n="home.lead">
+      An educational platform presenting aggregate machine learning findings from U.S. national health surveys
+      alongside an independent colorectal cancer screening-awareness interface.
+    </p>
+    <div class="hb-hero-actions">
+      <a class="btn btn-primary" href="/brfss-research">
+        {{ hb_icon('activity', 18) }}
+        <span data-i18n="home.card_brfss_btn">View BRFSS 2024 Research</span>
+      </a>
+      <a class="btn btn-secondary" href="/screening-guidance">
+        {{ hb_icon('clipboard-check', 18) }}
+        <span data-i18n="home.card_guidance_btn">Open Screening Guide Prototype</span>
+      </a>
+      {% if not current_user %}
+      <a class="btn hb-btn-ghost" href="/login">
+        {{ hb_icon('log-in', 18) }}
+        <span data-i18n="hb_home.sign_in_cta">Sign In or Continue as Guest</span>
+      </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<div class="notice-banner notice-warning" role="note" aria-label="Educational Purpose and Medical Limitation Notice" data-i18n-aria-label="home.notice_aria">
+  <strong data-i18n="home.notice_title">Educational &amp; Research Scope Only — Not a Personal Medical Assessment</strong>
+  <p style="margin: 0;" data-i18n="home.notice_body">
+    This application is strictly for academic research presentation and general health awareness.
+    Neither the NHIS nor the BRFSS machine learning studies assess an individual visitor's personal health,
+    diagnose cancer, or determine whether a visitor is up-to-date with medical screening.
+  </p>
+</div>
+
+<section aria-labelledby="sections-heading">
+  <h2 id="sections-heading" data-i18n="home.sections_heading">Explore the Three Platform Sections</h2>
+  <p data-i18n="home.sections_intro">
+    Each section below serves a distinct purpose. The two research sections summarize aggregate survey model
+    evaluations, while the screening-awareness guide is an independent educational interface.
+  </p>
+
+  <div class="card-grid">
+    <article class="card">
+      <div>
+        <div class="hb-card-top">
+          <span class="hb-card-icon">{{ hb_icon('bar-chart-3', 20) }}</span>
+          <span class="card-badge" data-i18n="home.card_badge_research">Read-Only Research Findings</span>
+        </div>
+        <h3 data-i18n="hb_home.research_explorer_title">Research Explorer</h3>
+        <p data-i18n="hb_home.research_explorer_body">
+          Access the dedicated NHIS 2024 and BRFSS 2024 research modules for full dataset characteristics, methodology notes, and held-out model evaluations.
+        </p>
+      </div>
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <a class="btn btn-primary" href="/brfss-research">
+          <span data-i18n="hb_home.research_explorer_brfss_btn">Open BRFSS Research</span>
+          {{ hb_icon('arrow-right', 16) }}
+        </a>
+        <a class="btn btn-secondary" href="/nhis-research">
+          <span data-i18n="hb_home.research_explorer_nhis_btn">Open NHIS Research</span>
+          {{ hb_icon('arrow-right', 16) }}
+        </a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div>
+        <div class="hb-card-top">
+          <span class="hb-card-icon">{{ hb_icon('clipboard-check', 20) }}</span>
+          <span class="card-badge" data-i18n="home.card_badge_guidance">Independent Guidance Prototype</span>
+        </div>
+        <h3 data-i18n="home.card_guidance_title">Colorectal Screening-Awareness Guide</h3>
+        <p data-i18n="home.card_guidance_body">
+          Frontend prototype for an independent, rule-based educational questionnaire on colorectal screening history
+          and clinician-directed risk context (completely separate from the ML models).
+        </p>
+      </div>
+      <a class="btn btn-secondary" href="/screening-guidance">
+        <span data-i18n="home.card_guidance_btn">Open Screening Guide Prototype</span>
+        {{ hb_icon('arrow-right', 16) }}
+      </a>
+    </article>
+  </div>
+</section>
+
+<section aria-labelledby="upcoming-heading">
+  <h2 id="upcoming-heading" data-i18n="hb_home.upcoming_heading">Health Awareness &amp; Planned Platform Modules</h2>
+  <div class="card-grid">
+    <article class="card">
+      <div>
+        <div class="hb-card-top">
+          <span class="hb-card-icon">{{ hb_icon('heart-pulse', 20) }}</span>
+          <span class="card-badge" data-i18n="hb_home.awareness_badge">Educational Guide</span>
+        </div>
+        <h3 data-i18n="hb_home.awareness_title">Cancer Health Awareness Hub</h3>
+        <p data-i18n="hb_home.awareness_body">
+          Explore educational modules on colorectal cancer awareness, general risk factors, healthy lifestyle habits, and clinician-guided screening awareness.
+        </p>
+      </div>
+      <a class="btn btn-primary" href="/health-awareness">
+        <span data-i18n="hb_home.awareness_btn">Explore Health Awareness</span>
+        {{ hb_icon('arrow-right', 16) }}
+      </a>
+    </article>
+    <article class="card">
+      <div>
+        <div class="hb-card-top">
+          <span class="hb-card-icon">{{ hb_icon('sparkles', 20) }}</span>
+          <span class="card-badge" data-i18n="careai.brand_badge">CareAI</span>
+        </div>
+        <h3 data-i18n="hb_home.ai_title">CareAI Health Awareness Assistant</h3>
+        <p data-i18n="hb_home.ai_body">
+          Open the dark-mode CareAI companion for general health education, symptom-awareness guidance, and prescription-fulfillment pharmacy discovery.
+        </p>
+      </div>
+      <a class="btn btn-primary" href="/care-ai">
+        <span data-i18n="careai.open_btn">Open CareAI</span>
+        {{ hb_icon('arrow-right', 16) }}
+      </a>
+    </article>
+    <article class="card hb-card-subtle">
+      <div>
+        <div class="hb-card-top">
+          <span class="hb-card-icon">{{ hb_icon('user-circle', 20) }}</span>
+          <span class="card-badge" data-i18n="hb_home.guest_badge">Guest-First Access</span>
+        </div>
+        <h3 data-i18n="hb_home.guest_title">Guest &amp; Optional Account Access</h3>
+        <p data-i18n="hb_home.guest_body">
+          All public research and screening-awareness tools work immediately without registration. Optional accounts store only display name, email, and language preference.
+        </p>
+      </div>
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <a class="btn btn-secondary" href="/login" data-i18n="auth.login_btn">Sign In</a>
+        <a class="btn hb-btn-ghost" href="/register" data-i18n="auth.register_btn">Create Account</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section aria-labelledby="objectives-heading">
+  <h2 id="objectives-heading" data-i18n="home.objectives_heading">Project Objectives</h2>
+  <ul>
+    <li data-i18n="home.obj_1">Communicate transparent, reproducible machine learning benchmarks on NHIS 2024 and BRFSS 2024 public health survey data.</li>
+    <li data-i18n="home.obj_2">Preserve strict separation between population-level statistical research and individual healthcare decisions.</li>
+    <li data-i18n="home.obj_3">Provide an accessible, multilingual educational interface supporting English, Tamil, Telugu, and Hindi.</li>
+    <li data-i18n="home.obj_4">Encourage visitors with personal health questions or symptoms to consult qualified healthcare professionals.</li>
+  </ul>
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: healthbridge-careai
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: standard
+    healthCheckPath: /healthz
+    disk:
+      name: healthbridge-data
+      mountPath: /app/instance
+      sizeGB: 1
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      - key: BRFSS_INFERENCE_TOKEN
+        generateValue: true
+      - key: BRFSS_INFERENCE_URL
+        value: http://127.0.0.1:5051/internal/predict
+      - key: AUTH_DB_PATH
+        value: /app/instance/healthbridge_auth.db
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash

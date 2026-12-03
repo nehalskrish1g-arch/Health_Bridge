@@ -1,0 +1,296 @@
+{% extends "base.html" %}
+{% set active_page = 'awareness' %}
+{% from "_icons.html" import hb_icon %}
+
+{% block title_i18n %}data-i18n-title="awareness.page_title"{% endblock %}
+{% block title %}Health Awareness | HealthBridge{% endblock %}
+
+{% block content %}
+<section class="hb-hero hb-awareness-hero" aria-labelledby="awareness-hero-heading">
+  <div class="hb-hero-content">
+    <span class="hb-hero-badge" data-i18n="awareness.kicker">Educational Public Health Hub</span>
+    <h1 id="awareness-hero-heading" data-i18n="awareness.h1">Health &amp; Cancer Awareness Center</h1>
+    <p class="hb-hero-lead" data-i18n="awareness.lead">
+      Clear, approachable educational information on colorectal health, general cancer awareness, lifestyle habits, and when to speak with a qualified healthcare professional.
+    </p>
+    <div class="hb-hero-actions">
+      <a class="btn btn-primary" href="#health-topics">
+        {{ hb_icon('heart-pulse', 18) }}
+        <span data-i18n="awareness.hero_cta">Explore Health Topics</span>
+      </a>
+      <a class="btn btn-secondary" href="/screening-guidance">
+        {{ hb_icon('clipboard-check', 18) }}
+        <span data-i18n="awareness.hero_secondary_cta">Open Screening Guide Preview</span>
+      </a>
+    </div>
+  </div>
+  <div class="hb-hero-stats" aria-label="Educational Scope Highlights">
+    <div class="hb-stat-tile">
+      <span class="hb-stat-label" data-i18n="awareness.stat1_label">Educational Focus</span>
+      <strong class="hb-stat-value" data-i18n="awareness.stat1_val">Colorectal &amp; General Health</strong>
+      <span class="hb-stat-sub" data-i18n="awareness.stat1_sub">Non-diagnostic awareness only</span>
+    </div>
+    <div class="hb-stat-tile">
+      <span class="hb-stat-label" data-i18n="awareness.stat2_label">Research Context</span>
+      <strong class="hb-stat-value" data-i18n="awareness.stat2_val">NHIS &amp; BRFSS 2024</strong>
+      <span class="hb-stat-sub" data-i18n="awareness.stat2_sub">Population survey benchmarks</span>
+    </div>
+  </div>
+</section>
+
+<div class="notice-banner notice-warning" role="note" aria-label="Medical Limitation and Safety Notice" data-i18n-aria-label="awareness.safety_aria">
+  <strong data-i18n="awareness.safety_title">Educational Information Only — Not Medical Advice or Diagnosis</strong>
+  <p style="margin: 0;" data-i18n="awareness.safety_body">
+    This module provides general health-awareness information. It does not diagnose cancer or any disease, predict your personal cancer risk, prescribe medicines or dosages, or replace a qualified healthcare professional. If you experience urgent or emergency symptoms, seek prompt medical attention.
+  </p>
+</div>
+
+<section id="health-topics" aria-labelledby="topics-heading">
+  <h2 id="topics-heading" data-i18n="awareness.topics_heading">Explore Health Awareness Topics</h2>
+  <p data-i18n="awareness.topics_intro">
+    Select a topic below to jump to plain-language educational summaries or open the related HealthBridge awareness and research sections.
+  </p>
+
+  <div class="card-grid">
+    <article class="card">
+      <div>
+        <div class="hb-card-top">
+          <span class="hb-card-icon">{{ hb_icon('heart-pulse', 20) }}</span>
+          <span class="card-badge" data-i18n="awareness.badge_topic">Awareness Topic</span>
+        </div>
+        <h3 data-i18n="awareness.t1_title">General Cancer Awareness</h3>
+        <p data-i18n="awareness.t1_desc">
+          Understand what cancer awareness means at a population level and why early, informed conversations with clinicians matter.
+        </p>
+      </div>
+      <a class="btn btn-secondary" href="#article-cancer">
+        <span data-i18n="awareness.explore_topic_btn">Explore Topic</span>
+        {{ hb_icon('arrow-right', 16) }}
+      </a>
+    </article>
+
+    <article class="card">
+      <div>
+        <div class="hb-card-top">
+          <span class="hb-card-icon">{{ hb_icon('activity', 20) }}</span>
+          <span class="card-badge" data-i18n="awareness.badge_featured">Featured Focus</span>
+        </div>
+        <h3 data-i18n="awareness.t2_title">Colorectal Cancer Awareness</h3>
+        <p data-i18n="awareness.t2_desc">
+          Learn what colorectal cancer is, general risk-factor awareness, and why timely screening discussions are important.
+        </p>
+      </div>
+      <a class="btn btn-primary" href="#colorectal-focus">
+        <span data-i18n="awareness.explore_topic_btn">Explore Topic</span>
+        {{ hb_icon('arrow-right', 16) }}
+      </a>
+    </article>
+
+    <article class="card">
+      <div>
+        <div class="hb-card-top">
+          <span class="hb-card-icon">{{ hb_icon('info', 20) }}</span>
+          <span class="card-badge" data-i18n="awareness.badge_topic">Awareness Topic</span>
+        </div>
+        <h3 data-i18n="awareness.t3_title">Diabetes &amp; General Health</h3>
+        <p data-i18n="awareness.t3_desc">
+          Overview of why chronic metabolic conditions are tracked alongside lifestyle and screening patterns in public health surveys.
+        </p>
+      </div>
+      <a class="btn btn-secondary" href="#article-diabetes">
+        <span data-i18n="awareness.explore_topic_btn">Explore Topic</span>
+        {{ hb_icon('arrow-right', 16) }}
+      </a>
+    </article>
+
+    <article class="card">
+      <div>
+        <div class="hb-card-top">
+          <span class="hb-card-icon">{{ hb_icon('sparkles', 20) }}</span>
+          <span class="card-badge" data-i18n="awareness.badge_topic">Awareness Topic</span>
+        </div>
+        <h3 data-i18n="awareness.t4_title">Lifestyle &amp; Prevention Awareness</h3>
+        <p data-i18n="awareness.t4_desc">
+          General educational awareness on physical activity, avoiding tobacco, balanced nutrition, and routine preventive checkups.
+        </p>
+      </div>
+      <a class="btn btn-secondary" href="#article-lifestyle">
+        <span data-i18n="awareness.explore_topic_btn">Explore Topic</span>
+        {{ hb_icon('arrow-right', 16) }}
+      </a>
+    </article>
+
+    <article class="card">
+      <div>
+        <div class="hb-card-top">
+          <span class="hb-card-icon">{{ hb_icon('user-circle', 20) }}</span>
+          <span class="card-badge" data-i18n="awareness.badge_topic">Awareness Topic</span>
+        </div>
+        <h3 data-i18n="awareness.t5_title">Family History &amp; Health Awareness</h3>
+        <p data-i18n="awareness.t5_desc">
+          Why sharing personal or family medical history with a doctor helps guide individualized care beyond general awareness tools.
+        </p>
+      </div>
+      <a class="btn btn-secondary" href="#article-family">
+        <span data-i18n="awareness.explore_topic_btn">Explore Topic</span>
+        {{ hb_icon('arrow-right', 16) }}
+      </a>
+    </article>
+
+    <article class="card">
+      <div>
+        <div class="hb-card-top">
+          <span class="hb-card-icon">{{ hb_icon('clipboard-check', 20) }}</span>
+          <span class="card-badge" data-i18n="home.card_badge_guidance">Independent Guidance Prototype</span>
+        </div>
+        <h3 data-i18n="awareness.t6_title">Screening Awareness</h3>
+        <p data-i18n="awareness.t6_desc">
+          Preview the independent colorectal screening-awareness questionnaire and review high-risk warning signs.
+        </p>
+      </div>
+      <a class="btn btn-secondary" href="/screening-guidance">
+        <span data-i18n="awareness.open_guidance_btn">Open Screening Guide</span>
+        {{ hb_icon('arrow-right', 16) }}
+      </a>
+    </article>
+  </div>
+</section>
+
+<section id="colorectal-focus" class="hb-featured-panel" aria-labelledby="colorectal-focus-heading">
+  <span class="card-badge" data-i18n="awareness.badge_featured">Featured Focus</span>
+  <h2 id="colorectal-focus-heading" data-i18n="awareness.crc_heading">Featured Focus: Colorectal Health Awareness</h2>
+  <div class="hb-two-col-grid">
+    <div class="hb-info-block">
+      <h3 data-i18n="awareness.crc_what_title">What Colorectal Cancer Is</h3>
+      <p data-i18n="awareness.crc_what_body">
+        Colorectal cancer begins in the colon or rectum, often developing slowly over time from non-cancerous growths called polyps. Because early stages may cause no noticeable symptoms, public health education emphasizes routine awareness and timely medical conversations.
+      </p>
+    </div>
+    <div class="hb-info-block">
+      <h3 data-i18n="awareness.crc_why_title">Why Awareness &amp; Clinical Discussions Matter</h3>
+      <p data-i18n="awareness.crc_why_body">
+        Understanding general risk factors—such as age, family history, inflammatory bowel conditions, tobacco use, and low physical activity—helps individuals prepare informed questions for a qualified healthcare professional, who can advise on appropriate screening options.
+      </p>
+    </div>
+  </div>
+  <div class="hb-hero-actions" style="margin-top: 1rem;">
+    <a class="btn btn-primary" href="/screening-guidance" data-i18n="awareness.open_guidance_btn">Open Screening Guide</a>
+    <a class="btn hb-btn-ghost" href="/brfss-research" data-i18n="awareness.view_brfss_btn">View BRFSS Screening Research</a>
+  </div>
+</section>
+
+<section id="educational-articles" aria-labelledby="articles-heading">
+  <h2 id="articles-heading" data-i18n="awareness.articles_heading">Educational Overview Cards</h2>
+  <p class="hb-section-note" data-i18n="awareness.articles_note">
+    Note: The summaries below are general educational overviews aligned with the project's survey-awareness scope. Detailed clinician-reviewed articles are reserved for future content review and are not a substitute for personal medical advice.
+  </p>
+
+  <div class="hb-articles-grid">
+    <article id="article-cancer" class="card hb-article-card">
+      <h3 data-i18n="awareness.a1_title">Understanding Population Cancer Awareness</h3>
+      <p data-i18n="awareness.a1_body">
+        National health surveys such as NHIS record historical self-reported cancer history across populations to study broad demographic patterns. These population statistics describe group trends only and cannot diagnose or predict cancer for an individual visitor.
+      </p>
+    </article>
+
+    <article id="article-diabetes" class="card hb-article-card">
+      <h3 data-i18n="awareness.a2_title">Diabetes &amp; Preventive Health Context</h3>
+      <p data-i18n="awareness.a2_body">
+        Public health datasets frequently include diabetes status alongside age and BMI because chronic health conditions are important context in preventive care. Always discuss how chronic conditions affect your personal screening needs with your clinician.
+      </p>
+    </article>
+
+    <article id="article-lifestyle" class="card hb-article-card">
+      <h3 data-i18n="awareness.a3_title">Healthy Lifestyle Habits</h3>
+      <p data-i18n="awareness.a3_body">
+        Regular physical activity, avoiding smoking, and maintaining balanced daily habits support overall wellness. Lifestyle choices do not guarantee cancer prevention, so routine medical checkups remain essential.
+      </p>
+    </article>
+
+    <article id="article-family" class="card hb-article-card">
+      <h3 data-i18n="awareness.a4_title">Family History &amp; Warning Signs</h3>
+      <p data-i18n="awareness.a4_body">
+        A personal or family history of colorectal cancer or polyps, inflammatory bowel disease, or symptoms such as rectal bleeding, unexplained weight loss, or persistent bowel changes require prompt clinician-directed evaluation rather than general self-assessment.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section id="research-integration" aria-labelledby="research-heading">
+  <h2 id="research-heading" data-i18n="awareness.research_heading">Explore Related Research &amp; Guidance Modules</h2>
+  <div class="notice-banner notice-info" role="note">
+    <strong data-i18n="awareness.research_boundary_title">Scientific &amp; Clinical Boundaries</strong>
+    <p style="margin: 0;" data-i18n="awareness.research_boundary_body">
+      NHIS research examines patterns in historical self-reported cancer history, while BRFSS research examines survey-derived colorectal screening-status patterns. Neither model establishes causation, provides a clinical diagnosis, or predicts an individual's future cancer.
+    </p>
+  </div>
+
+  <div class="card-grid">
+    <article class="card">
+      <div>
+        <div class="hb-card-top">
+          <span class="hb-card-icon">{{ hb_icon('bar-chart-3', 20) }}</span>
+          <span class="card-badge" data-i18n="home.card_badge_research">Read-Only Research Findings</span>
+        </div>
+        <h3 data-i18n="home.card_nhis_title">NHIS 2024 Research</h3>
+        <p data-i18n="awareness.res_nhis_desc">
+          Review historical self-reported cancer-history benchmarks (31,260 complete-case, 13.64%; 4,689 held-out test, 13.63%).
+        </p>
+      </div>
+      <a class="btn btn-primary" href="/nhis-research" data-i18n="home.card_nhis_btn">View NHIS 2024 Research</a>
+    </article>
+
+    <article class="card">
+      <div>
+        <div class="hb-card-top">
+          <span class="hb-card-icon">{{ hb_icon('activity', 20) }}</span>
+          <span class="card-badge" data-i18n="home.card_badge_research">Read-Only Research Findings</span>
+        </div>
+        <h3 data-i18n="home.card_brfss_title">BRFSS 2024 Research</h3>
+        <p data-i18n="awareness.res_brfss_desc">
+          Explore survey-derived colorectal screening-status patterns (211,169 complete-case, 73.95%; 31,676 held-out test, 73.97%) and the uncalibrated research score demo.
+        </p>
+      </div>
+      <a class="btn btn-primary" href="/brfss-research" data-i18n="home.card_brfss_btn">View BRFSS 2024 Research</a>
+    </article>
+
+    <article class="card">
+      <div>
+        <div class="hb-card-top">
+          <span class="hb-card-icon">{{ hb_icon('clipboard-check', 20) }}</span>
+          <span class="card-badge" data-i18n="home.card_badge_guidance">Independent Guidance Prototype</span>
+        </div>
+        <h3 data-i18n="home.card_guidance_title">Colorectal Screening-Awareness Guide</h3>
+        <p data-i18n="awareness.res_guidance_desc">
+          Try the independent screening-history preview questionnaire (completely separate from the ML models; clinical rules not yet implemented).
+        </p>
+      </div>
+      <a class="btn btn-secondary" href="/screening-guidance" data-i18n="home.card_guidance_btn">Open Screening Guide Prototype</a>
+    </article>
+  </div>
+</section>
+{% endblock %}
+
+{% block right_panel %}
+<div class="hb-context-stack">
+  <div class="hb-context-card">
+    <h2 class="hb-context-title" data-i18n="awareness.panel_nav_title">On This Page</h2>
+    <ul class="hb-context-links">
+      <li><a href="#health-topics" data-i18n="awareness.topics_heading">Explore Health Awareness Topics</a></li>
+      <li><a href="#colorectal-focus" data-i18n="awareness.crc_heading">Featured Focus: Colorectal Health Awareness</a></li>
+      <li><a href="#educational-articles" data-i18n="awareness.articles_heading">Educational Overview Cards</a></li>
+      <li><a href="#research-integration" data-i18n="awareness.research_heading">Explore Related Research &amp; Guidance Modules</a></li>
+    </ul>
+  </div>
+
+  <div class="hb-context-card hb-context-warn">
+    <div class="hb-card-top">
+      <span class="hb-card-icon">{{ hb_icon('alert-triangle', 18) }}</span>
+      <strong data-i18n="awareness.panel_urgent_title">When to Seek Medical Care</strong>
+    </div>
+    <p class="hb-context-text" data-i18n="awareness.panel_urgent_body">
+      Seek prompt evaluation from a qualified healthcare professional if you notice rectal bleeding, unexplained weight loss, persistent abdominal pain, or ongoing bowel habit changes.
+    </p>
+  </div>
+</div>
+{% endblock %}

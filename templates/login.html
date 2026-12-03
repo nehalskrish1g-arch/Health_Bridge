@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% set active_page = 'login' %}
+{% from "_icons.html" import hb_icon, hb_password_toggle %}
+
+{% block title_i18n %}data-i18n-title="auth.login_page_title"{% endblock %}
+{% block title %}Sign In | HealthBridge{% endblock %}
+
+{% block content %}
+<section class="hb-auth-wrap">
+  <div class="hb-auth-card">
+    <div class="hb-auth-header">
+      <span class="page-kicker" data-i18n="auth.kicker">Optional Account Access</span>
+      <h1 data-i18n="auth.login_heading">Sign In to HealthBridge</h1>
+      <p class="lead" data-i18n="auth.login_subtitle">
+        Sign in with your account or continue as a guest—all public research and awareness tools remain open without registration.
+      </p>
+    </div>
+
+    {% if error_key %}
+    <div class="notice-banner notice-warning" role="alert" data-i18n="{{ error_key }}">
+      {% if error_key == 'auth.err_rate_limited' %}
+        Too many authentication attempts. Please wait a few minutes and try again.
+      {% else %}
+        Invalid email or password. Please check your credentials and try again.
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <form method="post" action="/login" class="hb-auth-form" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+      <div class="form-group">
+        <label for="login-email" data-i18n="auth.email_label">Email Address</label>
+        <input
+          id="login-email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          value="{{ email_value }}"
+          placeholder="you@example.com"
+          data-i18n-placeholder="auth.email_placeholder"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="login-password" data-i18n="auth.password_label">Password</label>
+        <div class="hb-password-wrap">
+          <input
+            id="login-password"
+            name="password"
+            type="password"
+            required
+            autocomplete="current-password"
+          />
+          {{ hb_password_toggle('login-password') }}
+        </div>
+      </div>
+
+      <div class="hb-auth-actions">
+        <button type="submit" class="btn btn-primary hb-btn-full">
+          {{ hb_icon('log-in', 18) }}
+          <span data-i18n="auth.login_btn">Sign In</span>
+        </button>
+        <a href="/" class="btn btn-secondary hb-btn-full" data-i18n="auth.continue_guest">
+          Continue as Guest
+        </a>
+      </div>
+    </form>
+
+    <div class="hb-auth-footer">
+      <p style="margin: 0 0 0.4rem;">
+        <span data-i18n="auth.no_account">Need an account?</span>
+        <a href="/register" data-i18n="auth.create_account_link">Create a free account</a>
+      </p>
+      <p style="margin: 0;">
+        <a href="/admin/login" data-i18n="auth.admin_login_link">Administrator Login</a>
+      </p>
+      <p class="hb-auth-privacy-note" data-i18n="auth.privacy_note">
+        Accounts store only your display name, email, and language preference—never health questionnaire entries or research scores.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

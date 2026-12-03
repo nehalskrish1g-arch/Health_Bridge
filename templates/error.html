@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% set active_page = '' %}
+
+{% block title %}{{ error_code }} — {{ error_title }} | Multi-Cancer Health Awareness System{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <span class="page-kicker">HTTP {{ error_code }}</span>
+  <h1>{{ error_title }}</h1>
+  <p class="lead">{{ error_message }}</p>
+</section>
+
+<div class="notice-banner notice-info" role="note">
+  <strong>Navigation Help</strong>
+  <p style="margin: 0;">
+    You can return to the <a href="/">Home page</a> or use the navigation bar above to browse the research
+    summaries and educational resources.
+  </p>
+</div>
+{% endblock %}

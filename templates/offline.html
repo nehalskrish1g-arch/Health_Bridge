@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% set active_page = 'offline' %}
+{% from "_icons.html" import hb_icon %}
+
+{% block title_i18n %}data-i18n-title="offline.page_title"{% endblock %}
+{% block title %}Offline Mode | HealthBridge{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <span class="page-kicker" data-i18n="offline.kicker">Connection Unavailable</span>
+  <h1 data-i18n="offline.heading">You Are Currently Offline</h1>
+  <p class="lead" data-i18n="offline.lead">
+    Your device is not connected to the internet. Only approved public educational content that was previously loaded may be available offline.
+  </p>
+</section>
+
+<div class="notice-banner notice-warning" role="note">
+  <strong data-i18n="offline.notice_title">Online Connection Required for Interactive Features</strong>
+  <p style="margin: 0;" data-i18n="offline.notice_body">
+    CareAI health conversations, pharmacy discovery, account authentication, and research model inference require an active network connection and are not simulated offline.
+  </p>
+</div>
+
+<div class="card hb-offline-card">
+  <div class="hb-card-top">
+    <span class="hb-card-icon">{{ hb_icon('heart-pulse', 20) }}</span>
+    <span class="card-badge" data-i18n="offline.badge">Safe Offline Mode</span>
+  </div>
+  <h2 data-i18n="offline.actions_heading">Available Options</h2>
+  <div class="hb-profile-actions">
+    <button type="button" class="btn btn-primary" onclick="window.location.reload()" data-i18n="offline.retry_btn">
+      Retry Connection
+    </button>
+    <a href="/" class="btn btn-secondary" data-i18n="offline.home_btn">
+      Return to Home
+    </a>
+    <a href="/health-awareness" class="btn btn-secondary" data-i18n="offline.awareness_btn">
+      Open Health Awareness
+    </a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% set active_page = 'register' %}
+{% from "_icons.html" import hb_icon, hb_password_toggle %}
+
+{% block title_i18n %}data-i18n-title="auth.register_page_title"{% endblock %}
+{% block title %}Create Account | HealthBridge{% endblock %}
+
+{% block content %}
+<section class="hb-auth-wrap">
+  <div class="hb-auth-card">
+    <div class="hb-auth-header">
+      <span class="page-kicker" data-i18n="auth.kicker">Optional Account Access</span>
+      <h1 data-i18n="auth.register_heading">Create Your HealthBridge Account</h1>
+      <p class="lead" data-i18n="auth.register_subtitle">
+        Registration is optional. Guest visitors have full access to all public research and screening-awareness tools.
+      </p>
+    </div>
+
+    {% if error_key %}
+    <div class="notice-banner notice-warning" role="alert" data-i18n="{{ error_key }}">
+      {% if error_key == 'auth.err_rate_limited' %}
+        Too many authentication attempts. Please wait a few minutes and try again.
+      {% else %}
+        Please check your registration details and try again.
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <form method="post" action="/register" class="hb-auth-form" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+      <div class="form-group">
+        <label for="reg-name" data-i18n="auth.display_name_label">Display Name</label>
+        <input
+          id="reg-name"
+          name="display_name"
+          type="text"
+          required
+          minlength="2"
+          maxlength="60"
+          autocomplete="name"
+          value="{{ display_name_value }}"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="reg-email" data-i18n="auth.email_label">Email Address</label>
+        <input
+          id="reg-email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          value="{{ email_value }}"
+          placeholder="you@example.com"
+          data-i18n-placeholder="auth.email_placeholder"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="reg-password" data-i18n="auth.password_label">Password</label>
+        <div class="hb-password-wrap">
+          <input
+            id="reg-password"
+            name="password"
+            type="password"
+            required
+            minlength="8"
+            maxlength="128"
+            autocomplete="new-password"
+          />
+          {{ hb_password_toggle('reg-password') }}
+        </div>
+        <small class="hb-field-hint" data-i18n="auth.password_hint">Use at least 8 characters.</small>
+      </div>
+
+      <div class="form-group">
+        <label for="reg-confirm" data-i18n="auth.confirm_password_label">Confirm Password</label>
+        <div class="hb-password-wrap">
+          <input
+            id="reg-confirm"
+            name="confirm_password"
+            type="password"
+            required
+            minlength="8"
+            maxlength="128"
+            autocomplete="new-password"
+          />
+          {{ hb_password_toggle('reg-confirm') }}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="reg-lang" data-i18n="meta.lang_label">Language:</label>
+        <select id="reg-lang" name="preferred_language">
+          <option value="en" selected>English</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="te">తెలుగు (Telugu)</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+        </select>
+      </div>
+
+      <div class="hb-auth-actions">
+        <button type="submit" class="btn btn-primary hb-btn-full">
+          {{ hb_icon('user-circle', 18) }}
+          <span data-i18n="auth.register_btn">Create Account</span>
+        </button>
+        <a href="/" class="btn btn-secondary hb-btn-full" data-i18n="auth.continue_guest">
+          Continue as Guest
+        </a>
+      </div>
+    </form>
+
+    <div class="hb-auth-footer">
+      <p style="margin: 0;">
+        <span data-i18n="auth.have_account">Already have an account?</span>
+        <a href="/login" data-i18n="auth.sign_in_link">Sign in</a>
+      </p>
+      <p class="hb-auth-privacy-note" data-i18n="auth.privacy_note">
+        Accounts store only your display name, email, and language preference—never health questionnaire entries or research scores.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

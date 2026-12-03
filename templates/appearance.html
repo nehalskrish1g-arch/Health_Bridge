@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% set active_page = 'appearance' %}
+{% from "_icons.html" import hb_icon %}
+
+{% block title_i18n %}data-i18n-title="appearance.page_title"{% endblock %}
+{% block title %}Appearance &amp; Readability — HealthBridge{% endblock %}
+
+{% block content %}
+<section class="page-header hb-appearance-header" aria-labelledby="appearance-heading">
+  <div class="hb-appearance-header-copy">
+    <span class="page-kicker" data-i18n="appearance.eyebrow">Accessibility &amp; Personalisation</span>
+    <h1 id="appearance-heading" data-i18n="appearance.heading">Website Appearance</h1>
+    <p class="lead" data-i18n="appearance.subtitle">
+      Adjust colour theme, text size, font readability, and spacing across HealthBridge.
+    </p>
+  </div>
+  <div class="hb-appearance-header-actions">
+    <button
+      type="button"
+      id="appearance-reset-btn"
+      class="btn btn-secondary hb-reset-pill-btn"
+    >
+      {{ hb_icon('rotate-ccw', 16) }}
+      <span data-i18n="appearance.reset_btn">Reset to Default</span>
+    </button>
+  </div>
+</section>
+
+<div class="hb-appearance-layout">
+  <section class="card hb-appearance-controls" aria-labelledby="appearance-controls-heading">
+    <div class="hb-appearance-section-head">
+      <h2 id="appearance-controls-heading" class="hb-appearance-card-title" data-i18n="appearance.controls_heading">
+        Display Controls
+      </h2>
+      <p class="hb-appearance-card-subtitle" data-i18n="appearance.controls_subtitle">
+        Changes apply immediately across pages.
+      </p>
+    </div>
+
+    <form id="appearance-form" class="hb-appearance-form" onsubmit="return false;">
+      <fieldset class="hb-fieldset">
+        <legend class="hb-fieldset-legend" data-i18n="appearance.theme_label">Colour Theme</legend>
+        <div class="hb-option-grid" role="radiogroup" aria-label="Colour Theme" data-i18n-aria-label="appearance.theme_label">
+          <label class="hb-option-pill">
+            <input type="radio" name="theme" value="light" />
+            <span data-i18n="appearance.theme_light">Light</span>
+          </label>
+          <label class="hb-option-pill">
+            <input type="radio" name="theme" value="dark" />
+            <span data-i18n="appearance.theme_dark">Dark</span>
+          </label>
+          <label class="hb-option-pill">
+            <input type="radio" name="theme" value="system" />
+            <span data-i18n="appearance.theme_system">System</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="hb-fieldset">
+        <legend class="hb-fieldset-legend" data-i18n="appearance.text_size_label">Text Size</legend>
+        <div class="hb-option-grid" role="radiogroup" aria-label="Text Size" data-i18n-aria-label="appearance.text_size_label">
+          <label class="hb-option-pill">
+            <input type="radio" name="text_size" value="small" />
+            <span data-i18n="appearance.text_size_small">Small</span>
+          </label>
+          <label class="hb-option-pill">
+            <input type="radio" name="text_size" value="medium" />
+            <span data-i18n="appearance.text_size_medium">Medium</span>
+          </label>
+          <label class="hb-option-pill">
+            <input type="radio" name="text_size" value="large" />
+            <span data-i18n="appearance.text_size_large">Large</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="hb-fieldset">
+        <legend class="hb-fieldset-legend" data-i18n="appearance.font_style_label">Font Style</legend>
+        <div class="hb-option-grid" role="radiogroup" aria-label="Font Style" data-i18n-aria-label="appearance.font_style_label">
+          <label class="hb-option-pill">
+            <input type="radio" name="font_style" value="default" />
+            <span data-i18n="appearance.font_style_default">Default</span>
+          </label>
+          <label class="hb-option-pill">
+            <input type="radio" name="font_style" value="readable" />
+            <span data-i18n="appearance.font_style_readable">Readable Sans</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="hb-fieldset">
+        <legend class="hb-fieldset-legend" data-i18n="appearance.line_spacing_label">Line Spacing</legend>
+        <div class="hb-option-grid" role="radiogroup" aria-label="Line Spacing" data-i18n-aria-label="appearance.line_spacing_label">
+          <label class="hb-option-pill">
+            <input type="radio" name="line_spacing" value="compact" />
+            <span data-i18n="appearance.line_spacing_compact">Compact</span>
+          </label>
+          <label class="hb-option-pill">
+            <input type="radio" name="line_spacing" value="normal" />
+            <span data-i18n="appearance.line_spacing_normal">Normal</span>
+          </label>
+          <label class="hb-option-pill">
+            <input type="radio" name="line_spacing" value="relaxed" />
+            <span data-i18n="appearance.line_spacing_relaxed">Relaxed</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="hb-fieldset">
+        <legend class="hb-fieldset-legend" data-i18n="appearance.text_spacing_label">Letter &amp; Word Spacing</legend>
+        <div class="hb-option-grid" role="radiogroup" aria-label="Letter &amp; Word Spacing" data-i18n-aria-label="appearance.text_spacing_label">
+          <label class="hb-option-pill">
+            <input type="radio" name="text_spacing" value="normal" />
+            <span data-i18n="appearance.text_spacing_normal">Normal</span>
+          </label>
+          <label class="hb-option-pill">
+            <input type="radio" name="text_spacing" value="increased" />
+            <span data-i18n="appearance.text_spacing_increased">Increased</span>
+          </label>
+        </div>
+      </fieldset>
+    </form>
+
+    <div id="appearance-status" class="hb-appearance-status" role="status" aria-live="polite">
+      {% if current_user %}
+      <span data-i18n="appearance.sync_account">Preferences are saved to your account and this browser.</span>
+      {% else %}
+      <span data-i18n="appearance.sync_guest">Guest mode: preferences are saved locally in this browser.</span>
+      {% endif %}
+    </div>
+  </section>
+
+  <aside class="card hb-appearance-preview" aria-labelledby="appearance-preview-heading">
+    <div class="hb-appearance-section-head">
+      <span class="card-badge" data-i18n="appearance.preview_badge">Live Preview</span>
+      <h2 id="appearance-preview-heading" class="hb-appearance-card-title" data-i18n="appearance.preview_heading">
+        Reading Sample
+      </h2>
+    </div>
+    <div class="hb-preview-body">
+      <h3 class="hb-preview-sample-title" data-i18n="appearance.preview_sample_title">
+        Colorectal Screening Awareness
+      </h3>
+      <p class="hb-preview-sample-text" data-i18n="appearance.preview_sample_body">
+        Clear typography and balanced contrast help visitors read educational health guidance comfortably across desktop and mobile screens.
+      </p>
+      <p class="hb-preview-sample-note" data-i18n="appearance.preview_sample_note">
+        Educational content only — consult a qualified healthcare professional for personal medical advice.
+      </p>
+    </div>
+  </aside>
+</div>
+{% endblock %}

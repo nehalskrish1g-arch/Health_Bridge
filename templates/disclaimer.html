@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% set active_page = 'disclaimer' %}
+
+{% block title_i18n %}data-i18n-title="disclaimer.page_title"{% endblock %}
+{% block title %}Medical Disclaimer | Multi-Cancer Health Awareness System{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <span class="page-kicker" data-i18n="disclaimer.kicker">Safety &amp; Clinical Boundaries</span>
+  <h1 data-i18n="disclaimer.h1">Medical Limitation &amp; Safety Disclaimer</h1>
+  <p class="lead" data-i18n="disclaimer.lead">
+    Important boundaries regarding the educational research findings and awareness tools presented on this platform.
+  </p>
+</section>
+
+<div class="notice-banner notice-warning" role="note">
+  <strong data-i18n="disclaimer.warn_title">Not a Diagnostic Tool or Medical Advice</strong>
+  <p style="margin: 0;" data-i18n-html="disclaimer.warn_body">
+    This website is an academic college project created for educational and public health awareness purposes only.
+    It is <strong>not</strong> a medical device, clinical diagnostic system, or substitute for professional medical advice,
+    diagnosis, or treatment.
+  </p>
+</div>
+
+<section aria-labelledby="disclaimer-models">
+  <h2 id="disclaimer-models" data-i18n="disclaimer.s1_heading">1. Population-Level Research Models (NHIS &amp; BRFSS)</h2>
+  <ul>
+    <li data-i18n="disclaimer.s1_li1">
+      Both NHIS 2024 and BRFSS 2024 are observational, cross-sectional survey datasets. Statistical associations do
+      not establish biological causation.
+    </li>
+    <li data-i18n-html="disclaimer.s1_li2">
+      The system does <strong>not</strong> diagnose cancer, provides <strong>no individual cancer-risk prediction</strong>,
+      and does not verify anyone's actual screening status. Research scores must not be used to make personal medical decisions.
+    </li>
+    <li data-i18n-html="disclaimer.s1_li3">
+      <strong>NHIS Research vs. BRFSS Research:</strong> NHIS Research uses classical tabular machine-learning models
+      (Balanced Logistic Regression as the primary model and Balanced Random Forest for feature-importance analysis) on
+      historical self-reported <code>CANCER_HISTORY</code> data. BRFSS Research uses a TensorFlow/Keras deep-learning
+      model trained on BRFSS 2024 survey data (<code>CRC_SCREENING_UPTODATE</code>), producing an uncalibrated
+      survey-pattern research score rather than a clinical probability.
+    </li>
+  </ul>
+</section>
+
+<section aria-labelledby="disclaimer-guidance">
+  <h2 id="disclaimer-guidance" data-i18n="disclaimer.s2_heading">2. Screening-Awareness Content &amp; Professional Consultation</h2>
+  <ul>
+    <li data-i18n="disclaimer.s2_li1">
+      Colorectal cancer screening guidance is currently an early preview with backend input validation; authoritative
+      clinical screening-guideline rules have not yet been implemented, and no personalized screening recommendation is generated.
+    </li>
+    <li data-i18n="disclaimer.s2_li2">
+      If you have gastrointestinal symptoms, a personal or family history of colorectal cancer or polyps,
+      inflammatory bowel disease, or any personal health concerns, please consult a qualified healthcare professional
+      promptly.
+    </li>
+  </ul>
+</section>
+{% endblock %}

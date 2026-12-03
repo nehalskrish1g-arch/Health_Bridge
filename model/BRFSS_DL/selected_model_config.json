@@ -1,0 +1,41 @@
+{
+  "selected_experiment": "mlp_class_weighted",
+  "selected_checkpoint": "model/BRFSS_DL/selected_mlp_model.keras",
+  "threshold": 0.5,
+  "architecture": "Input(13) -> Dense(64, relu) -> Dropout(0.25) -> Dense(32, relu) -> Dropout(0.15) -> Dense(16, relu) -> Dense(1, sigmoid)",
+  "trainable_parameters": 3521,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "loss": "binary_crossentropy",
+  "batch_size": 256,
+  "max_epochs": 100,
+  "early_stopping_patience": 10,
+  "class_weights_train": {
+    "0": 1.919415156079572,
+    "1": 0.6761288788056206
+  },
+  "random_seed": 42,
+  "features": [
+    "AGE_SCALED",
+    "SEX_MALE",
+    "SEX_FEMALE",
+    "BMI_UNDERWEIGHT",
+    "BMI_NORMAL",
+    "BMI_OVERWEIGHT",
+    "BMI_OBESE",
+    "SMK_EVERYDAY",
+    "SMK_SOMEDAY",
+    "SMK_FORMER",
+    "SMK_NEVER",
+    "DIABETES",
+    "EXERCISE"
+  ],
+  "environment": {
+    "python": "3.12.0",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1"
+  }
+}

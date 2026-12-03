@@ -1,0 +1,302 @@
+{% extends "base.html" %}
+{% set active_page = 'brfss' %}
+
+{% block title_i18n %}data-i18n-title="brfss.page_title"{% endblock %}
+{% block title %}BRFSS 2024 Research | Multi-Cancer Health Awareness System{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <span class="page-kicker" data-i18n="brfss.kicker">Read-Only Aggregate Research Findings</span>
+  <h1 data-i18n="brfss.h1">BRFSS 2024 Colorectal Cancer Screening-Adherence Research</h1>
+  <p class="lead" data-i18n="brfss.lead">
+    Evaluation of tabular machine learning models trained on unweighted complete-case records from the
+    2024 Behavioral Risk Factor Surveillance System (BRFSS) among adults aged 45–75.
+  </p>
+</section>
+
+<div class="notice-banner notice-info" role="note">
+  <strong data-i18n="brfss.notice_title">Target Definition &amp; Research Boundary</strong>
+  <p style="margin: 0 0 0.5rem;" data-i18n-html="brfss.notice_intro">
+    The target <code>CRC_SCREENING_UPTODATE</code> is derived from the CDC <code>_CRCREC3</code> variable:
+  </p>
+  <ul style="margin: 0 0 0.5rem; padding-left: 1.25rem;">
+    <li data-i18n="brfss.notice_c1">Class 1: Screening up-to-date.</li>
+    <li data-i18n="brfss.notice_c0">Class 0: Screening not up-to-date.</li>
+  </ul>
+  <p style="margin: 0;" data-i18n="brfss.notice_limit">
+    Demographic and lifestyle predictors cannot establish whether a particular visitor has actually completed
+    screening. This page provides a hypothetical survey-style research demonstration. Its output is an uncalibrated
+    research score, not a clinical screening result, cancer diagnosis, or individual cancer-risk prediction.
+  </p>
+</div>
+
+<nav class="section-jump-nav" aria-label="BRFSS Page Sections" data-i18n-aria-label="brfss.jump_aria">
+  <a class="jump-pill" href="#brfss-cohort" data-i18n="brfss.jump_cohort">Cohort Overview</a>
+  <a class="jump-pill" href="#brfss-metrics" data-i18n="brfss.jump_metrics">Final Test Set Results</a>
+  <a class="jump-pill" href="#brfss-features" data-i18n="brfss.jump_features">BRFSS Feature Importance</a>
+  <a class="jump-pill" href="#brfss-limitations" data-i18n="brfss.jump_limits">Scientific Limitations</a>
+  <a class="jump-pill" href="#brfss-research-explorer" data-i18n="brfss_explorer.title">BRFSS 2024 Survey-Pattern Research Explorer</a>
+</nav>
+
+<section id="brfss-cohort" aria-labelledby="brfss-cohort-heading">
+  <h2 id="brfss-cohort-heading" data-i18n="brfss.cohort_heading">Cohort &amp; Class Overview</h2>
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <span class="metric-label" data-i18n="brfss.m_age_label">Eligible Age Group</span>
+      <span class="metric-value">45–75</span>
+      <span class="metric-note" data-i18n="brfss.m_age_note">Adults with valid _CRCREC3</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-label" data-i18n="brfss.m_complete_label">Complete-Case Cohort</span>
+      <span class="metric-value">211,169</span>
+      <span class="metric-note" data-i18n="brfss.m_complete_note">Unweighted BRFSS 2024 sample</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-label" data-i18n="brfss.m_test_label">Held-Out Test Cohort</span>
+      <span class="metric-value">31,676</span>
+      <span class="metric-note" data-i18n="brfss.m_test_note">15% stratified test split</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-label" data-i18n="brfss.m_prev_label">Positive Test Prevalence</span>
+      <span class="metric-value">73.97%</span>
+      <span class="metric-note" data-i18n="brfss.m_prev_note">Class 1: Screening up-to-date</span>
+    </div>
+  </div>
+</section>
+
+<section id="brfss-metrics" aria-labelledby="brfss-metrics-heading">
+  <h2 id="brfss-metrics-heading" data-i18n="brfss.metrics_heading">Model Performance on the Held-Out Test Dataset</h2>
+  <p data-i18n="brfss.metrics_intro">
+    Both models were evaluated on the untouched held-out test split (N = 31,676) at the fixed decision threshold of 0.50.
+    Balanced Logistic Regression is the approved primary model, and Balanced Random Forest is the secondary model.
+  </p>
+
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col" data-i18n="brfss.col_metric">Evaluation Metric</th>
+          <th scope="col" data-i18n="brfss.col_lr">Balanced Logistic Regression (Primary)</th>
+          <th scope="col" data-i18n="brfss.col_rf">Balanced Random Forest (Secondary)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong data-i18n="brfss.row_acc">Accuracy</strong></td>
+          <td>64.15%</td>
+          <td>68.38%</td>
+        </tr>
+        <tr>
+          <td><strong data-i18n="brfss.row_rec1">Recall (Sensitivity) — Class 1</strong></td>
+          <td>64.74%</td>
+          <td>73.17%</td>
+        </tr>
+        <tr>
+          <td><strong data-i18n="brfss.row_spec0">Specificity — Class 0</strong></td>
+          <td>62.46%</td>
+          <td>54.78%</td>
+        </tr>
+        <tr>
+          <td><strong data-i18n="brfss.row_prec1">Precision — Class 1</strong></td>
+          <td>83.06%</td>
+          <td>82.14%</td>
+        </tr>
+        <tr>
+          <td><strong data-i18n="brfss.row_prec0">Precision — Class 0</strong></td>
+          <td>38.40%</td>
+          <td>41.80%</td>
+        </tr>
+        <tr>
+          <td><strong data-i18n="brfss.row_f1">F1-score (Class 1)</strong></td>
+          <td>72.77%</td>
+          <td>77.40%</td>
+        </tr>
+        <tr>
+          <td><strong data-i18n="brfss.row_roc">ROC-AUC</strong></td>
+          <td>0.6877</td>
+          <td>0.6895</td>
+        </tr>
+        <tr>
+          <td><strong data-i18n="brfss.row_ap">PR-AUC</strong></td>
+          <td>0.8403</td>
+          <td>0.8409</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p data-i18n-html="brfss.results_summary">
+    <strong>Results Summary:</strong> Because 73.97% of the test cohort is up-to-date (Class 1), Balanced Logistic
+    Regression was selected as the primary model for maintaining higher Class 0 specificity (62.46% vs. 54.78% for
+    Balanced Random Forest), meaning it identifies a larger share of respondents who are not up-to-date with
+    colorectal screening while keeping comparable ROC-AUC (0.6877 vs. 0.6895).
+  </p>
+
+  <h3 data-i18n="metrics_guide.heading">Understanding These Metrics</h3>
+  <ul>
+    <li data-i18n-html="metrics_guide.accuracy"><strong>Accuracy:</strong> Proportion of all held-out test cases classified correctly.</li>
+    <li data-i18n-html="metrics_guide.precision"><strong>Precision:</strong> Among cases predicted as positive, the proportion that truly belong to the positive class.</li>
+    <li data-i18n-html="metrics_guide.recall"><strong>Recall (Sensitivity):</strong> Among all actual positive cases, the proportion correctly identified by the model.</li>
+    <li data-i18n-html="metrics_guide.specificity"><strong>Specificity:</strong> Among all actual negative cases, the proportion correctly identified as negative.</li>
+    <li data-i18n-html="metrics_guide.f1"><strong>F1-score:</strong> Harmonic mean balancing Precision and Recall into a single measure.</li>
+    <li data-i18n-html="metrics_guide.roc_auc"><strong>ROC-AUC:</strong> Overall ability of the model's scores to rank positive cases above negative cases across all thresholds.</li>
+    <li data-i18n-html="metrics_guide.pr_auc"><strong>PR-AUC:</strong> Area under the Precision-Recall curve, summarizing precision across all recall levels.</li>
+  </ul>
+</section>
+
+<section id="brfss-features" aria-labelledby="brfss-features-heading">
+  <h2 id="brfss-features-heading" data-i18n="brfss.features_heading">BRFSS Feature Importance</h2>
+  <p data-i18n="brfss.features_intro">
+    In the Random Forest Gini impurity-reduction analysis across the 13 transformed features, the highest-ranked
+    features by model contribution in the balanced Random Forest model were:
+  </p>
+  <ul>
+    <li data-i18n-html="brfss.feat_1"><strong>Age (<code>AGE_SCALED</code>):</strong> 80.2% of model-specific Gini impurity reduction (81.0% in standard RF).</li>
+    <li data-i18n-html="brfss.feat_2"><strong>Current Everyday Smoking (<code>SMK_EVERYDAY</code>):</strong> 6.3% (5.7% in standard RF).</li>
+    <li data-i18n-html="brfss.feat_3"><strong>Leisure Physical Activity (<code>EXERCISE</code>):</strong> 3.8% (3.3% in standard RF).</li>
+    <li data-i18n-html="brfss.feat_4"><strong>Diagnosed Diabetes (<code>DIABETES</code>):</strong> 1.8% (1.7% in standard RF).</li>
+    <li data-i18n-html="brfss.feat_5"><strong>Smoking status &amp; sex indicators (<code>SMK_NEVER</code>, <code>SMK_FORMER</code>, <code>SMK_SOMEDAY</code>, <code>SEX_FEMALE</code>):</strong> Each contributed 0.8%–1.7%.</li>
+  </ul>
+  <div class="notice-banner notice-warning">
+    <strong data-i18n="brfss.gini_note_title">Methodological Note on Feature Importance</strong>
+    <p style="margin: 0;" data-i18n="brfss.gini_note_body">
+      Feature importance reflects the model's contribution-based ranking (Gini impurity reduction), not proof of
+      causation. It structurally favors continuous variables such as age and does not imply that diabetes, smoking,
+      or any other factor causes screening behavior.
+    </p>
+  </div>
+</section>
+
+<section id="brfss-limitations" aria-labelledby="brfss-limitations-heading">
+  <h2 id="brfss-limitations-heading" data-i18n="brfss.limits_heading">Scientific Limitations</h2>
+  <ul>
+    <li data-i18n-html="brfss.lim_1"><strong>Not a Personal Screening-Status Check:</strong> Demographic and lifestyle inputs cannot verify whether any individual visitor has actually completed colorectal cancer screening, and results must not be interpreted as individual health predictions.</li>
+    <li data-i18n-html="brfss.lim_2"><strong>Unweighted Held-Out Test Evaluation:</strong> These results come from the held-out test dataset without survey sampling weights (<code>_LLCPWT</code>); they are unweighted model-evaluation metrics and are not national population estimates.</li>
+    <li data-i18n-html="brfss.lim_3"><strong>Non-Diagnostic Behavioral Target:</strong> <code>CRC_SCREENING_UPTODATE</code> measures self-reported screening adherence, not cancer presence, absence, or clinical effectiveness.</li>
+  </ul>
+</section>
+
+<section id="brfss-research-explorer" aria-labelledby="brfss-explorer-heading">
+  <h2 id="brfss-explorer-heading" data-i18n="brfss_explorer.title">BRFSS 2024 Survey-Pattern Research Explorer</h2>
+  <p data-i18n="brfss_explorer.desc">
+    Explore how the trained BRFSS 2024 deep learning model responds to hypothetical survey-style demographic and lifestyle profiles.
+  </p>
+
+  <div class="notice-banner notice-info" role="note">
+    <p style="margin: 0;" data-i18n="brfss_explorer.hypothetical_notice">
+      For research demonstration only: enter hypothetical or sample survey profiles (ages 45–75). This is not a personal health assessment.
+    </p>
+  </div>
+
+  <div class="form-panel">
+    <div id="brfss-explorer-form" role="group" aria-labelledby="brfss-explorer-heading">
+      <div class="form-group">
+        <label for="brfss-age" data-i18n="brfss_explorer.lbl_age">Age (45–75 years)</label>
+        <select id="brfss-age" name="_AGE80" class="form-control" autocomplete="off">
+          <option value="" data-i18n="brfss_explorer.opt_select">-- Select an option --</option>
+          {% for age_val in range(45, 76) %}
+          <option value="{{ age_val }}">{{ age_val }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="brfss-sex" data-i18n="brfss_explorer.lbl_sex">Survey Sex Category</label>
+        <select id="brfss-sex" name="_SEX" class="form-control" autocomplete="off">
+          <option value="" data-i18n="brfss_explorer.opt_select">-- Select an option --</option>
+          <option value="1" data-i18n="brfss_explorer.opt_sex_male">Male</option>
+          <option value="2" data-i18n="brfss_explorer.opt_sex_female">Female</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="brfss-bmi" data-i18n="brfss_explorer.lbl_bmi">BMI Category</label>
+        <select id="brfss-bmi" name="_BMI5CAT" class="form-control" autocomplete="off">
+          <option value="" data-i18n="brfss_explorer.opt_select">-- Select an option --</option>
+          <option value="1" data-i18n="brfss_explorer.opt_bmi_underweight">Underweight</option>
+          <option value="2" data-i18n="brfss_explorer.opt_bmi_normal">Normal weight</option>
+          <option value="3" data-i18n="brfss_explorer.opt_bmi_overweight">Overweight</option>
+          <option value="4" data-i18n="brfss_explorer.opt_bmi_obese">Obese</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="brfss-smoker" data-i18n="brfss_explorer.lbl_smoker">Smoking Status</label>
+        <select id="brfss-smoker" name="_SMOKER3" class="form-control" autocomplete="off">
+          <option value="" data-i18n="brfss_explorer.opt_select">-- Select an option --</option>
+          <option value="1" data-i18n="brfss_explorer.opt_smoker_everyday">Everyday</option>
+          <option value="2" data-i18n="brfss_explorer.opt_smoker_someday">Someday</option>
+          <option value="3" data-i18n="brfss_explorer.opt_smoker_former">Former</option>
+          <option value="4" data-i18n="brfss_explorer.opt_smoker_never">Never</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="brfss-diabetes" data-i18n="brfss_explorer.lbl_diabetes">BRFSS Diabetes Indicator (Diagnosed vs. Other Included Survey Responses)</label>
+        <select id="brfss-diabetes" name="DIABETES" class="form-control" autocomplete="off">
+          <option value="" data-i18n="brfss_explorer.opt_select">-- Select an option --</option>
+          <option value="1" data-i18n="brfss_explorer.opt_diabetes_yes">Yes (BRFSS-reported diagnosed diabetes)</option>
+          <option value="0" data-i18n="brfss_explorer.opt_diabetes_other">Other included BRFSS survey responses (mapped to 0)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="brfss-exercise" data-i18n="brfss_explorer.lbl_exercise">Leisure Physical Activity</label>
+        <select id="brfss-exercise" name="EXERCISE" class="form-control" autocomplete="off">
+          <option value="" data-i18n="brfss_explorer.opt_select">-- Select an option --</option>
+          <option value="1" data-i18n="brfss_explorer.opt_exercise_active">Active</option>
+          <option value="0" data-i18n="brfss_explorer.opt_exercise_inactive">Inactive</option>
+        </select>
+      </div>
+
+      <button type="button" id="brfss-explorer-submit-btn" class="btn btn-primary" data-i18n="brfss_explorer.submit_btn">Compute Research Score</button>
+    </div>
+
+    <div
+      id="brfss-explorer-status"
+      class="notice-banner notice-warning prototype-feedback"
+      role="status"
+      aria-live="polite"
+      tabindex="-1"
+    >
+      <p id="brfss-explorer-status-text" style="margin: 0;"></p>
+    </div>
+
+    <div
+      id="brfss-explorer-result"
+      class="notice-banner notice-info prototype-feedback"
+      role="region"
+      aria-live="polite"
+      aria-labelledby="brfss-explorer-score-label"
+      tabindex="-1"
+    >
+      <strong id="brfss-explorer-score-label" data-i18n="brfss_explorer.score_label">BRFSS 2024 Survey-Pattern Research Score</strong>
+      <p class="brfss-score-row" style="margin: 0.35rem 0;">
+        <span id="brfss-explorer-score-value" style="font-size: 1.25rem; font-weight: 700;"></span>
+        <button
+          type="button"
+          id="brfss-score-explain-btn"
+          class="brfss-score-info-btn"
+          title="What does this score mean?"
+          aria-label="What does this score mean?"
+          data-i18n-title="brfss_explorer.explain_score_tooltip"
+          data-i18n-aria-label="brfss_explorer.explain_score_tooltip"
+          hidden
+        >
+          {{ hb_icon('info', size=16) }}
+        </button>
+      </p>
+      <p style="margin: 0 0 0.5rem; font-size: 0.92rem; color: var(--color-text-muted);">
+        <span data-i18n="brfss_explorer.threshold_label">Model classification threshold (not a clinical threshold):</span>
+        <strong id="brfss-explorer-threshold-value"></strong>
+      </p>
+      <p id="brfss-explorer-pattern" style="margin: 0 0 0.5rem; font-weight: 600;"></p>
+      <p id="brfss-explorer-disclaimer" style="margin: 0 0 0.65rem;"></p>
+      <p style="margin: 0; display: flex; flex-wrap: wrap; gap: 1rem;">
+        <a href="/screening-guidance" data-i18n="brfss_explorer.link_guidance">Go to Screening-Awareness Guide</a>
+        <a href="/disclaimer" data-i18n="brfss_explorer.link_disclaimer">Read Medical Disclaimer</a>
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

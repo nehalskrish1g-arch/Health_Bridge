@@ -1,0 +1,26 @@
+{
+  "name": "HealthBridge — Multi-Cancer Health Awareness & Colorectal Guidance",
+  "short_name": "HealthBridge",
+  "description": "Multilingual deep learning-based multi-cancer health awareness and colorectal screening guidance platform.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#0b3b66",
+  "background_color": "#f4f8fb",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/static/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% set active_page = 'admin' %}
+{% from "_icons.html" import hb_icon %}
+
+{% block title_i18n %}data-i18n-title="auth.admin_panel_title"{% endblock %}
+{% block title %}Administrator Access | HealthBridge{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <span class="page-kicker" data-i18n="auth.admin_kicker">Restricted Role Access</span>
+  <h1 data-i18n="auth.admin_panel_heading">Administrator Session Active</h1>
+  <p class="lead" data-i18n="auth.admin_panel_body">
+    You are signed in with administrator role authorization. Role checks are enforced server-side on every protected endpoint.
+  </p>
+</section>
+
+<div class="card">
+  <div class="hb-card-top">
+    <span class="hb-card-icon">{{ hb_icon('shield-check', 20) }}</span>
+    <span class="card-badge">role: {{ current_user.role if current_user else '' }}</span>
+  </div>
+  <p style="margin: 0 0 1rem;">
+    <strong data-i18n="auth.signed_in_label">Signed In</strong>: {{ current_user.display_name if current_user else '' }}
+  </p>
+  <form method="post" action="/logout">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <button type="submit" class="btn btn-secondary" data-i18n="auth.logout_btn">Sign Out</button>
+  </form>
+</div>
+{% endblock %}

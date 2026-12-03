@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% set active_page = 'admin_login' %}
+{% from "_icons.html" import hb_icon, hb_password_toggle %}
+
+{% block title_i18n %}data-i18n-title="auth.admin_login_page_title"{% endblock %}
+{% block title %}Administrator Login | HealthBridge{% endblock %}
+
+{% block content %}
+<section class="hb-auth-wrap">
+  <div class="hb-auth-card">
+    <div class="hb-auth-header">
+      <span class="page-kicker" data-i18n="auth.admin_kicker">Restricted Role Access</span>
+      <h1 data-i18n="auth.admin_login_heading">Administrator Sign In</h1>
+      <p class="lead" data-i18n="auth.admin_login_subtitle">
+        Authorized administrators only. Ordinary user accounts and guests cannot access administrator routes.
+      </p>
+    </div>
+
+    {% if error_key %}
+    <div class="notice-banner notice-warning" role="alert" data-i18n="{{ error_key }}">
+      {% if error_key == 'auth.err_rate_limited' %}
+        Too many authentication attempts. Please wait a few minutes and try again.
+      {% else %}
+        Invalid administrator credentials.
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <form method="post" action="/admin/login" class="hb-auth-form" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+      <div class="form-group">
+        <label for="admin-email" data-i18n="auth.email_label">Email Address</label>
+        <input
+          id="admin-email"
+          name="email"
+          type="email"
+          required
+          autocomplete="username"
+          value="{{ email_value }}"
+          placeholder="admin@example.com"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="admin-password" data-i18n="auth.password_label">Password</label>
+        <div class="hb-password-wrap">
+          <input
+            id="admin-password"
+            name="password"
+            type="password"
+            required
+            autocomplete="current-password"
+          />
+          {{ hb_password_toggle('admin-password') }}
+        </div>
+      </div>
+
+      <div class="hb-auth-actions">
+        <button type="submit" class="btn btn-primary hb-btn-full">
+          {{ hb_icon('shield-check', 18) }}
+          <span data-i18n="auth.admin_login_btn">Sign In as Administrator</span>
+        </button>
+        <a href="/login" class="btn btn-secondary hb-btn-full" data-i18n="auth.back_to_user_login">
+          Standard User / Guest Login
+        </a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}
