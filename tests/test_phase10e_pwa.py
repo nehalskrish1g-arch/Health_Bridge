@@ -92,7 +92,7 @@ const sw = require({json.dumps(str(sw_path))});
 const {{ initPWA }} = require({json.dumps(str(pwa_path))});
 
 // 1. SW versioning & classification
-assert.strictEqual(sw.CACHE_VERSION, 'hb-pwa-v5');
+assert.strictEqual(sw.CACHE_VERSION, 'hb-pwa-v6');
 assert.strictEqual(sw.classifyRequest('GET', '/static/css/style.css', true, false), 'static_cache_first');
 assert.strictEqual(sw.classifyRequest('GET', '/static/js/main.js', true, false), 'static_cache_first');
 assert.strictEqual(sw.classifyRequest('GET', '/static/icons/icon-192.png', true, false), 'static_cache_first');

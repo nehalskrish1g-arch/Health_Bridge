@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var CACHE_VERSION = "hb-pwa-v5";
+  var CACHE_VERSION = "hb-pwa-v6";
   var STATIC_CACHE = "hb-static-" + CACHE_VERSION;
   var PAGES_CACHE = "hb-pages-" + CACHE_VERSION;
   var PAGE_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
