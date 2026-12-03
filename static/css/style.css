@@ -799,26 +799,6 @@ body.hb-sidebar-collapsed .hb-nav-badge {
   border: none;
 }
 
-.hb-nav-planned {
-  opacity: 0.68;
-  cursor: default;
-}
-
-.hb-nav-planned:hover {
-  background-color: transparent;
-  color: var(--hb-text-muted);
-}
-
-.hb-nav-badge {
-  margin-left: auto;
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 0.12rem 0.5rem;
-  border-radius: var(--hb-radius-pill);
-  background-color: var(--hb-bg-elevated);
-  color: var(--hb-brand-blue);
-}
-
 .hb-nav-divider {
   height: 1px;
   background-color: var(--hb-border-subtle);
